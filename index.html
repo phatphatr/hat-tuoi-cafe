@@ -91,6 +91,8 @@ details p{margin:10px 0 0;color:var(--muted)}
 @media(max-width:720px){.hero{grid-template-columns:1fr}.sun{max-width:220px;order:-1}.story{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){aside{transition:none}}
   /* Vòng quay may mắn */
+
+/* Vòng quay may mắn */
 .lucky-section {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -99,53 +101,100 @@ details p{margin:10px 0 0;color:var(--muted)}
   margin: 40px 0;
   text-align: center;
 }
+
 .lucky-section p {
   color: var(--muted);
 }
+
+.quiz {
+  max-width: 650px;
+  margin: 24px auto;
+  text-align: left;
+}
+
+.quiz-question {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.quiz-question strong {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 0;
+  cursor: pointer;
+}
+
+.quiz-option input {
+  width: auto;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
 .wheel-wrap {
   width: min(310px, 85vw);
   aspect-ratio: 1;
   margin: 25px auto;
   position: relative;
 }
+
 .wheel {
   width: 100%;
   height: 100%;
   border-radius: 50%;
   border: 7px solid #8a5a2b;
   background: conic-gradient(
-    #e0a526 0deg 45deg,
-    #f5e5c5 45deg 90deg,
-    #8a5a2b 90deg 135deg,
-    #f5e5c5 135deg 180deg,
-    #e0a526 180deg 225deg,
-    #f5e5c5 225deg 270deg,
-    #8a5a2b 270deg 315deg,
-    #f5e5c5 315deg 360deg
+    #e0a526 0deg 60deg,
+    #f5e5c5 60deg 120deg,
+    #8a5a2b 120deg 180deg,
+    #f5e5c5 180deg 240deg,
+    #e0a526 240deg 300deg,
+    #f5e5c5 300deg 360deg
   );
   position: relative;
   transition: transform 4s cubic-bezier(.12,.75,.18,1);
 }
+
 .wheel-label {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 75px;
-  margin-left: -37px;
+  width: 85px;
+  margin-left: -42px;
   margin-top: -12px;
   text-align: center;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
   color: #1b2a22;
 }
-.wheel-label:nth-child(1){transform: rotate(22.5deg) translateY(-95px)}
-.wheel-label:nth-child(2){transform: rotate(67.5deg) translateY(-95px)}
-.wheel-label:nth-child(3){transform: rotate(112.5deg) translateY(-95px)}
-.wheel-label:nth-child(4){transform: rotate(157.5deg) translateY(-95px)}
-.wheel-label:nth-child(5){transform: rotate(202.5deg) translateY(-95px)}
-.wheel-label:nth-child(6){transform: rotate(247.5deg) translateY(-95px)}
-.wheel-label:nth-child(7){transform: rotate(292.5deg) translateY(-95px)}
-.wheel-label:nth-child(8){transform: rotate(337.5deg) translateY(-95px)}
+
+.wheel-label:nth-child(1) {
+  transform: rotate(30deg) translateY(-95px);
+}
+.wheel-label:nth-child(2) {
+  transform: rotate(90deg) translateY(-95px);
+}
+.wheel-label:nth-child(3) {
+  transform: rotate(150deg) translateY(-95px);
+}
+.wheel-label:nth-child(4) {
+  transform: rotate(210deg) translateY(-95px);
+}
+.wheel-label:nth-child(5) {
+  transform: rotate(270deg) translateY(-95px);
+}
+.wheel-label:nth-child(6) {
+  transform: rotate(330deg) translateY(-95px);
+}
+
 .wheel-pointer {
   position: absolute;
   z-index: 2;
@@ -156,13 +205,18 @@ details p{margin:10px 0 0;color:var(--muted)}
   border-right: 15px solid transparent;
   border-top: 28px solid #e8556d;
 }
+
 #spinBtn {
   border: 0;
 }
+
 #spinResult {
   font-weight: 700;
   margin-top: 15px;
+  overflow-wrap: anywhere;
 }
+
+
 </style>
 </head>
 <body><div style="background:#e0a526;color:#1b2a22;text-align:center;font-weight:600;font-size:14px;padding:8px 16px">Trang thử nghiệm, chưa nhận đơn thật.</div>
@@ -202,9 +256,62 @@ Miễn phí vận chuyển cho đơn từ 300.000đ. Rang theo đơn, giao trong
 
 
 
+
+ 
 <section class="lucky-section">
   <h2>🎁 Vòng quay may mắn</h2>
-  <p>Thử vận may cùng Hạt Tươi Cafe nhé!</p>
+  <p>Trả lời 5 câu hỏi để nhận cơ hội quay thưởng cùng Hạt Tươi Cafe nhé!</p>
+
+  <div class="quiz">
+    <label for="gamePhone"><strong>Số điện thoại của bạn</strong></label>
+    <input
+      id="gamePhone"
+      type="tel"
+      inputmode="numeric"
+      maxlength="10"
+      placeholder="Nhập số điện thoại gồm 10 chữ số"
+    >
+
+    <div class="quiz-question">
+      <strong>1. Hạt Tươi Cafe đang kỷ niệm dịp đặc biệt nào?</strong>
+      <label class="quiz-option"><input type="radio" name="q1" value="A"> A. Sinh nhật 1 tuổi</label>
+      <label class="quiz-option"><input type="radio" name="q1" value="B"> B. Sinh nhật 2 tuổi</label>
+      <label class="quiz-option"><input type="radio" name="q1" value="C"> C. Khai trương cửa hàng mới</label>
+      <label class="quiz-option"><input type="radio" name="q1" value="D"> D. Ra mắt sản phẩm mới</label>
+    </div>
+
+    <div class="quiz-question">
+      <strong>2. Loại đồ uống nào là cà phê kết hợp với sữa?</strong>
+      <label class="quiz-option"><input type="radio" name="q2" value="A"> A. Cà phê sữa</label>
+      <label class="quiz-option"><input type="radio" name="q2" value="B"> B. Trà đào</label>
+      <label class="quiz-option"><input type="radio" name="q2" value="C"> C. Nước cam</label>
+      <label class="quiz-option"><input type="radio" name="q2" value="D"> D. Trà chanh</label>
+    </div>
+
+    <div class="quiz-question">
+      <strong>3. Nguyên liệu chính để tạo nên cà phê là gì?</strong>
+      <label class="quiz-option"><input type="radio" name="q3" value="A"> A. Hạt cà phê</label>
+      <label class="quiz-option"><input type="radio" name="q3" value="B"> B. Hạt đậu xanh</label>
+      <label class="quiz-option"><input type="radio" name="q3" value="C"> C. Lá trà</label>
+      <label class="quiz-option"><input type="radio" name="q3" value="D"> D. Hạt cacao</label>
+    </div>
+
+    <div class="quiz-question">
+      <strong>4. Hương vị đặc trưng thường thấy của cà phê nguyên chất là gì?</strong>
+      <label class="quiz-option"><input type="radio" name="q4" value="A"> A. Ngọt</label>
+      <label class="quiz-option"><input type="radio" name="q4" value="B"> B. Đắng</label>
+      <label class="quiz-option"><input type="radio" name="q4" value="C"> C. Chua ngọt như trái cây</label>
+      <label class="quiz-option"><input type="radio" name="q4" value="D"> D. Mặn</label>
+    </div>
+
+    <div class="quiz-question">
+      <strong>5. Để làm một ly cà phê đá, người ta thường thêm gì?</strong>
+      <label class="quiz-option"><input type="radio" name="q5" value="A"> A. Đá viên</label>
+      <label class="quiz-option"><input type="radio" name="q5" value="B"> B. Muối</label>
+      <label class="quiz-option"><input type="radio" name="q5" value="C"> C. Nước mắm</label>
+      <label class="quiz-option"><input type="radio" name="q5" value="D"> D. Dầu ăn</label>
+    </div>
+  </div>
 
   <div class="wheel-wrap">
     <div class="wheel-pointer"></div>
@@ -212,17 +319,17 @@ Miễn phí vận chuyển cho đơn từ 300.000đ. Rang theo đơn, giao trong
       <span class="wheel-label">Giảm 5%</span>
       <span class="wheel-label">Tặng topping</span>
       <span class="wheel-label">Giảm 10%</span>
-      <span class="wheel-label">Chúc may mắn</span>
-      <span class="wheel-label">Quà nhỏ</span>
-      <span class="wheel-label">Thử lại</span>
-      <span class="wheel-label">Ưu đãi</span>
-      <span class="wheel-label">Vui vẻ</span>
+      <span class="wheel-label">Tặng pudding</span>
+      <span class="wheel-label">Tặng bánh</span>
+      <span class="wheel-label">May mắn</span>
     </div>
   </div>
 
-  <button class="cta" id="spinBtn">QUAY NGAY</button>
+  <button class="cta" id="spinBtn">KIỂM TRA VÀ QUAY</button>
   <p id="spinResult" aria-live="polite"></p>
 </section>
+
+
 <h2 id="khaosat">Chia sẻ trải nghiệm của bạn</h2>
 <div class="survey">
 <h3>Khảo sát mức độ hài lòng</h3>
@@ -386,15 +493,18 @@ function(){sb.disabled=false;deliver('sOk',t,'Góp ý về sản phẩm Hạt T�
 var luckyWheel = document.getElementById("luckyWheel");
 var spinResult = document.getElementById("spinResult");
 
+// Kết nối trò chơi với Apps Script riêng
+var GAME_SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbxMQxFSa4Q6zUWMN_J9tMwk-w0UIrOAEPXYihNCNirCCalH462PrwN_zDPKXRqqW1v_/exec";
+
+
 var prizes = [
   "Giảm giá 5%",
-  "Tặng topping",
+  "Tặng topping trân châu đen",
   "Giảm giá 10%",
-  "Chúc bạn may mắn",
-  "Tặng quà nhỏ",
-  "Thử lại lần sau",
-  "Nhận ưu đãi",
-  "Chúc bạn vui vẻ"
+  "Tặng 1 pudding trứng",
+  "Tặng 1 bánh quy mini",
+  "Chúc bạn may mắn"
 ];
 
 var currentRotation = 0;
@@ -403,36 +513,124 @@ var isSpinning = false;
 spinBtn.addEventListener("click", function () {
   if (isSpinning) return;
 
+  var phone = $("gamePhone").value.trim();
+  var answers = [];
+
+  if (!/^0\d{9}$/.test(phone)) {
+    spinResult.textContent =
+      "Vui lòng nhập số điện thoại gồm 10 chữ số, bắt đầu bằng 0.";
+    return;
+  }
+
+  for (var i = 1; i <= 5; i++) {
+    var selected = document.querySelector(
+      'input[name="q' + i + '"]:checked'
+    );
+
+    if (!selected) {
+      spinResult.textContent =
+        "Bạn hãy trả lời đầy đủ cả 5 câu hỏi nhé.";
+      return;
+    }
+
+    answers.push(selected.value);
+  }
+
   isSpinning = true;
   spinBtn.disabled = true;
-  spinResult.textContent = "Vòng quay đang chạy...";
+  spinBtn.textContent = "ĐANG KIỂM TRA...";
+  spinResult.textContent = "Đang gửi câu trả lời...";
 
-  var index = Math.floor(Math.random() * prizes.length);
-  var target = (360 - (index * 45 + 22.5) + 360) % 360;
+  fetch(GAME_SCRIPT_URL, {
+    method: "POST",
+    body: JSON.stringify({
+      action: "play",
+      phone: phone,
+      answers: answers
+    })
+  })
+  .then(function (response) {
+    return response.json();
+  })
+  .then(function (data) {
+    if (!data || !data.success) {
+      spinResult.textContent =
+        data && data.message
+          ? data.message + (data.score !== undefined
+              ? " Số câu đúng: " + data.score + "/5."
+              : "")
+          : "Không thể tham gia. Vui lòng thử lại.";
 
-  luckyWheel.style.transition = "none";
-  luckyWheel.style.transform =
-    "rotate(" + (currentRotation % 360) + "deg)";
+      isSpinning = false;
+      spinBtn.disabled = false;
+      spinBtn.textContent = "KIỂM TRA VÀ QUAY";
+      return;
+    }
 
-  luckyWheel.offsetWidth;
+    var index = prizes.indexOf(data.prize);
 
-  var extra = 5 * 360 +
-    ((target - (currentRotation % 360) + 360) % 360);
+    if (index === -1) {
+      throw new Error("Phần thưởng từ máy chủ không khớp với vòng quay.");
+    }
 
-  currentRotation += extra;
-
-  luckyWheel.style.transition =
-    "transform 4s cubic-bezier(.12,.75,.18,1)";
-  luckyWheel.style.transform =
-    "rotate(" + currentRotation + "deg)";
-
-  setTimeout(function () {
     spinResult.textContent =
-      "🎉 Kết quả của bạn: " + prizes[index] + "!";
-    spinBtn.disabled = false;
+      "Bạn trả lời đúng " + data.score + "/5 câu. Vòng quay đang chạy...";
+
+    // Vòng quay chỉ hiển thị phần thưởng do máy chủ quyết định
+    var target = (360 - (index * 60 + 30) + 360) % 360;
+
+    luckyWheel.style.transition = "none";
+    luckyWheel.style.transform =
+      "rotate(" + (currentRotation % 360) + "deg)";
+
+    luckyWheel.offsetWidth;
+
+    var extra = 5 * 360 +
+      ((target - (currentRotation % 360) + 360) % 360);
+
+    currentRotation += extra;
+
+    luckyWheel.style.transition =
+      "transform 4s cubic-bezier(.12,.75,.18,1)";
+
+    luckyWheel.style.transform =
+      "rotate(" + currentRotation + "deg)";
+
+    setTimeout(function () {
+      var result =
+        "🎉 Chúc mừng! Bạn nhận được: " + data.prize + "!";
+
+      if (data.code) {
+        result +=
+          "\nMã nhận thưởng: " + data.code;
+
+        if (data.expiry) {
+          result += "\nHạn sử dụng: " + data.expiry;
+        }
+      } else {
+        result += "\nChúc bạn may mắn lần sau!";
+      }
+
+      spinResult.textContent = result;
+
+      isSpinning = false;
+      spinBtn.disabled = false;
+      spinBtn.textContent = "ĐÃ THAM GIA";
+    }, 4200);
+  })
+  .catch(function (error) {
+    console.error("Lỗi trò chơi:", error);
+
+    spinResult.textContent =
+      "Không kết nối được với hệ thống trò chơi. Bạn hãy thử lại sau nhé.";
+
     isSpinning = false;
-  }, 4200);
+    spinBtn.disabled = false;
+    spinBtn.textContent = "KIỂM TRA VÀ QUAY";
+  });
 });
+
+
 </script>
 </body>
 </html>
