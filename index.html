@@ -513,7 +513,7 @@ var isSpinning = false;
 spinBtn.addEventListener("click", function () {
   if (isSpinning) return;
 
-  var phone =document.getElementById("gamePhone").value.trim();
+  var phone = String(document.getElementById("gamePhone").value).trim();
   var answers = [];
 
   if (!/^0\d{9}$/.test(phone)) {
