@@ -250,6 +250,8 @@ Miễn phí vận chuyển cho đơn từ 300.000đ. Rang theo đơn, giao trong
 <p>Hạt Tươi bắt đầu từ một ý đơn giản: cà phê ngon nhất là cà phê vừa rang xong. Vì vậy mình không rang sẵn để trữ kho. Mỗi đơn hàng được rang riêng, rang xong là đóng gói và gửi đi ngay.</p>
 <p>Hạt được chọn trực tiếp từ các hộ làm vườn nhỏ ở Đắk Lắk và Lâm Đồng, mua với giá công bằng để họ yên tâm giữ chất lượng qua từng mùa.</p>
 <p>Mình rang vừa phải để giữ vị tự nhiên của hạt, không ướp hương liệu hay thêm phụ gia.</p>
+<p>Hạt Tươi Cafe được Nguyễn Đại Phát thành lập ngày 22/11/2025.</p>
+<p><strong>Món signature: Nắng Vàng.</strong> Cà phê pha phin, phủ kem muối béo nhẹ và chút vỏ cam, uống lạnh hay nóng đều hợp.</p>
 </div>
 </section>
 
@@ -272,45 +274,7 @@ Miễn phí vận chuyển cho đơn từ 300.000đ. Rang theo đơn, giao trong
       placeholder="Nhập số điện thoại gồm 10 chữ số"
     >
 
-    <div class="quiz-question">
-      <strong>1. Hạt Tươi Cafe đang kỷ niệm dịp đặc biệt nào?</strong>
-      <label class="quiz-option"><input type="radio" name="q1" value="A"> A. Sinh nhật 1 tuổi</label>
-      <label class="quiz-option"><input type="radio" name="q1" value="B"> B. Sinh nhật 2 tuổi</label>
-      <label class="quiz-option"><input type="radio" name="q1" value="C"> C. Khai trương cửa hàng mới</label>
-      <label class="quiz-option"><input type="radio" name="q1" value="D"> D. Ra mắt sản phẩm mới</label>
-    </div>
-
-    <div class="quiz-question">
-      <strong>2. Loại đồ uống nào là cà phê kết hợp với sữa?</strong>
-      <label class="quiz-option"><input type="radio" name="q2" value="A"> A. Cà phê sữa</label>
-      <label class="quiz-option"><input type="radio" name="q2" value="B"> B. Trà đào</label>
-      <label class="quiz-option"><input type="radio" name="q2" value="C"> C. Nước cam</label>
-      <label class="quiz-option"><input type="radio" name="q2" value="D"> D. Trà chanh</label>
-    </div>
-
-    <div class="quiz-question">
-      <strong>3. Nguyên liệu chính để tạo nên cà phê là gì?</strong>
-      <label class="quiz-option"><input type="radio" name="q3" value="A"> A. Hạt cà phê</label>
-      <label class="quiz-option"><input type="radio" name="q3" value="B"> B. Hạt đậu xanh</label>
-      <label class="quiz-option"><input type="radio" name="q3" value="C"> C. Lá trà</label>
-      <label class="quiz-option"><input type="radio" name="q3" value="D"> D. Hạt cacao</label>
-    </div>
-
-    <div class="quiz-question">
-      <strong>4. Hương vị đặc trưng thường thấy của cà phê nguyên chất là gì?</strong>
-      <label class="quiz-option"><input type="radio" name="q4" value="A"> A. Ngọt</label>
-      <label class="quiz-option"><input type="radio" name="q4" value="B"> B. Đắng</label>
-      <label class="quiz-option"><input type="radio" name="q4" value="C"> C. Chua ngọt như trái cây</label>
-      <label class="quiz-option"><input type="radio" name="q4" value="D"> D. Mặn</label>
-    </div>
-
-    <div class="quiz-question">
-      <strong>5. Để làm một ly cà phê đá, người ta thường thêm gì?</strong>
-      <label class="quiz-option"><input type="radio" name="q5" value="A"> A. Đá viên</label>
-      <label class="quiz-option"><input type="radio" name="q5" value="B"> B. Muối</label>
-      <label class="quiz-option"><input type="radio" name="q5" value="C"> C. Nước mắm</label>
-      <label class="quiz-option"><input type="radio" name="q5" value="D"> D. Dầu ăn</label>
-    </div>
+    <div id="quizBox" aria-live="polite">Đang tải câu hỏi...</div>
   </div>
 
   <div class="wheel-wrap">
@@ -510,6 +474,71 @@ var prizes = [
 var currentRotation = 0;
 var isSpinning = false;
 
+// Câu hỏi được máy chủ bốc ngẫu nhiên cho mỗi lượt chơi
+var quizBox = document.getElementById("quizBox");
+var quizId = "";
+
+function loadQuiz() {
+  quizId = "";
+  quizBox.textContent = "Đang tải câu hỏi...";
+
+  fetch(GAME_SCRIPT_URL, {
+    method: "POST",
+    body: JSON.stringify({ action: "quiz" })
+  })
+  .then(function (response) { return response.json(); })
+  .then(function (data) {
+    if (!data || !data.success || !data.questions || !data.questions.length) {
+      throw new Error("Không nhận được câu hỏi");
+    }
+
+    quizId = data.quizId;
+    quizBox.textContent = "";
+
+    data.questions.forEach(function (item, qi) {
+      var wrap = document.createElement("div");
+      wrap.className = "quiz-question";
+
+      var title = document.createElement("strong");
+      title.textContent = (qi + 1) + ". " + item.q;
+      wrap.appendChild(title);
+
+      item.options.forEach(function (opt, oi) {
+        var label = document.createElement("label");
+        label.className = "quiz-option";
+
+        var input = document.createElement("input");
+        input.type = "radio";
+        input.name = "q" + (qi + 1);
+        input.value = String(oi);
+
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(" " + "ABCD".charAt(oi) + ". " + opt));
+        wrap.appendChild(label);
+      });
+
+      quizBox.appendChild(wrap);
+    });
+  })
+  .catch(function () {
+    quizBox.textContent = "";
+
+    var p = document.createElement("p");
+    p.textContent = "Chưa tải được câu hỏi. ";
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cta";
+    btn.textContent = "Tải lại câu hỏi";
+    btn.onclick = loadQuiz;
+
+    p.appendChild(btn);
+    quizBox.appendChild(p);
+  });
+}
+
+loadQuiz();
+
 spinBtn.addEventListener("click", function () {
   if (isSpinning) return;
 
@@ -519,6 +548,12 @@ spinBtn.addEventListener("click", function () {
   if (!/^0\d{9}$/.test(phone)) {
     spinResult.textContent =
       "Vui lòng nhập số điện thoại gồm 10 chữ số, bắt đầu bằng 0.";
+    return;
+  }
+
+  if (!quizId) {
+    spinResult.textContent =
+      "Câu hỏi chưa tải xong. Bạn đợi một chút hoặc bấm Tải lại câu hỏi nhé.";
     return;
   }
 
@@ -533,7 +568,7 @@ spinBtn.addEventListener("click", function () {
       return;
     }
 
-    answers.push(selected.value);
+    answers.push(Number(selected.value));
   }
 
   isSpinning = true;
@@ -546,6 +581,7 @@ spinBtn.addEventListener("click", function () {
     body: JSON.stringify({
       action: "play",
       phone: phone,
+      quizId: quizId,
       answers: answers
     })
   })
@@ -564,6 +600,7 @@ spinBtn.addEventListener("click", function () {
       isSpinning = false;
       spinBtn.disabled = false;
       spinBtn.textContent = "KIỂM TRA VÀ QUAY";
+      loadQuiz();
       return;
     }
 
@@ -616,6 +653,7 @@ spinBtn.addEventListener("click", function () {
       isSpinning = false;
       spinBtn.disabled = false;
       spinBtn.textContent = "ĐÃ THAM GIA";
+      loadQuiz();
     }, 4200);
   })
   .catch(function (error) {
